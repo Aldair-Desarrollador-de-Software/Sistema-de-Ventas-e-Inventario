@@ -19,6 +19,30 @@ Aplicación fullstack para dar de alta productos, controlar el inventario y regi
 - Errores centralizados con `ProblemDetail` (RFC 7807): 400, 404 y 409.
 - API documentada con Swagger UI.
 
+## 📸 Capturas de pantalla
+
+Capturas reales de la aplicación corriendo en **Kali Linux** (máquina virtual en VMware).
+
+### Frontend en marcha (terminal)
+Vite sirve la app en `http://localhost:5173`.
+
+![Vite en la terminal de Kali Linux](docs/capturas/01-vite-terminal-kali.png)
+
+### Productos
+Listado del inventario cargado desde la API (los 3 productos de ejemplo de la migración) y formulario de alta.
+
+![Pantalla de productos](docs/capturas/02-productos.png)
+
+### Vender
+Catálogo con stock disponible y carrito con el total a cobrar.
+
+![Pantalla de venta](docs/capturas/03-vender.png)
+
+### Historial
+Historial de ventas (vacío porque aún no se había cobrado ninguna venta).
+
+![Historial de ventas](docs/capturas/04-historial.png)
+
 ## Arquitectura
 
 ```
@@ -33,7 +57,7 @@ Requisitos: **Java 17+**, **Maven 3.8+**, **Node 20+**, **PostgreSQL 16** y **Gi
 > Atajo con Docker (cualquier sistema): instala Docker, y desde `sistema-ventas/` ejecuta `docker compose up --build`. Levanta la base de datos y la API. Luego sigue con el paso del frontend.
 
 <details open>
-<summary><b>🐧 Linux (Ubuntu / Debian)</b> — probado parcialmente, ver sección de verificación</summary>
+<summary><b>🐧 Linux (Ubuntu / Debian / Kali)</b> — probado, ver capturas</summary>
 
 ```bash
 sudo apt update
@@ -145,9 +169,9 @@ Flyway aplica las migraciones y crea 3 productos de ejemplo al arrancar el backe
 - **`release version 17 not supported`:** Maven usa un Java anterior; revisa `java -version` y `JAVA_HOME`.
 - **Puerto 8080 u 5173 ocupado:** cierra el proceso que lo usa o cambia el puerto.
 
-## ✅ Verificado en Ubuntu Linux
+## ✅ Verificado en Linux
 
-Probado en **Ubuntu 24.04.5 LTS**, Node 22, npm 10, PostgreSQL 16.16 y Maven 3.8.7.
+Las capturas de la interfaz son de **Kali Linux** (arriba). Además, la compilación y la base de datos se probaron en **Ubuntu 24.04.5 LTS**, Node 22, npm 10, PostgreSQL 16.16 y Maven 3.8.7.
 Las imágenes se generaron a partir de la salida real de cada comando, ejecutado en esa máquina.
 
 | Componente | Resultado |
@@ -155,7 +179,8 @@ Las imágenes se generaron a partir de la salida real de cada comando, ejecutado
 | Frontend (`npm install` + `npm run build`) | ✅ Compila: 32 módulos, JS de 146.92 kB (47.27 kB gzip) |
 | Frontend servido (`vite preview`) | ✅ HTTP 200 en `localhost:4173` |
 | Base de datos (`V1__init.sql` en PostgreSQL 16) | ✅ Crea 3 tablas y 3 productos de ejemplo |
-| Backend (`mvn test`) | ⚠️ **No verificado**: el entorno de prueba no tenía acceso a Maven Central |
+| Aplicación completa (Kali Linux) | ✅ La interfaz carga los productos desde la API y la base de datos, ver capturas |
+| Backend (`mvn test`) | ⚠️ Las pruebas unitarias no se ejecutaron en el entorno Ubuntu de prueba, que no tenía acceso a Maven Central |
 
 ### Frontend: compilación
 
@@ -169,9 +194,9 @@ Las imágenes se generaron a partir de la salida real de cada comando, ejecutado
 
 ![PostgreSQL](docs/linux/02-postgres-migracion.png)
 
-### Backend: limitación del entorno de prueba
+### Backend: nota sobre el entorno Ubuntu de prueba
 
-Maven no pudo descargar el POM padre de Spring Boot porque el equipo de prueba no resolvía `repo.maven.apache.org`. Es un problema de red del entorno, no del proyecto, pero significa que el backend **no se compiló ni se ejecutó** en esta verificación.
+Maven no pudo descargar el POM padre de Spring Boot porque el equipo de prueba no resolvía `repo.maven.apache.org`. Es un problema de red de ese entorno, no del proyecto: en Kali Linux, con internet, el backend sí arrancó (ver capturas de productos).
 
 ![mvn test](docs/linux/04-maven-sin-red.png)
 
